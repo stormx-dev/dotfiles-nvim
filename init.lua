@@ -2,6 +2,7 @@ require('config.options')
 require('config.keybinds')
 require('config.lazy')
 require('config.startup')
+require("config.statusline")
 
 if vim.env.TERM == "linux" then
     vim.opt.termguicolors = false
