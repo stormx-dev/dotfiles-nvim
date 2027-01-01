@@ -1,15 +1,26 @@
+local function is_raw_tty()
+    local term = vim.env.TERM or ""
+    if term == "linux" then
+        return true
+    end
+    if term:match("foot") or term:match("xterm") or term:match("kitty") or term:match("alacritty") then
+        return false
+    end
+    if vim.env.TMUX then
+        local out = vim.fn.system("tmux display-message -p '#{client_termname}'"):gsub("%s+", "")
+        return out == "linux"
+    end
+    return vim.env.WAYLAND_DISPLAY == nil and vim.env.DISPLAY == nil
+end
+
+vim.g.is_tty = is_raw_tty()
+vim.opt.termguicolors = not vim.g.is_tty
+
 require('config.options')
 require('config.keybinds')
 require('config.lazy')
 require('config.startup')
 require("config.statusline")
-
-if vim.env.TERM == "linux" then
-    vim.opt.termguicolors = false
-    vim.cmd.colorscheme("default") -- or "retrobox", "desert", "elflord"
-else
-    vim.opt.termguicolors = true
-end
 
 vim.cmd.colorscheme("color-schemes")
 

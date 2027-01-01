@@ -6,9 +6,13 @@ end
 vim.g.colors_name = "color-schemes"
 
 local set = vim.api.nvim_set_hl
-local is_tty = vim.env.TERM == "linux"
+local is_tty = vim.g.is_tty
+if is_tty == nil then
+    is_tty = (vim.env.TERM == "linux")
+        or (vim.env.WAYLAND_DISPLAY == nil and vim.env.DISPLAY == nil)
 
--- Palette matching your foot.ini [colors-dark]
+end
+
 local c = {
     bg      = "#000000",
     fg      = "#f4a261",
@@ -27,17 +31,16 @@ local c = {
 local normal_bg = is_tty and c.bg or "none"
 
 -- Core UI
-set(0, "Normal",       { fg = c.fg,      bg = normal_bg, ctermfg = 7,  ctermbg = 0 })
-set(0, "NormalFloat",  { fg = c.fg,      bg = normal_bg, ctermfg = 7,  ctermbg = 0 })
-set(0, "LineNr",       { fg = c.gray,    bg = normal_bg, ctermfg = 8,  ctermbg = 0 })
-set(0, "CursorLine",   { bg = "#111111",                 ctermbg = 0 })
-set(0, "CursorLineNr", { fg = c.yellow,  bold = true,    ctermfg = 3,  bold = true })
-set(0, "Visual",       { bg = c.black,                   ctermbg = 8,  ctermfg = 15 })
-set(0, "StatusLine",   { fg = c.bg,      bg = c.fg,      ctermfg = 0,  ctermbg = 7 })
-set(0, "StatusLineNC", { fg = c.gray,    bg = normal_bg, ctermfg = 8,  ctermbg = 0 })
-set(0, "Search",       { fg = c.bg,      bg = c.yellow,  ctermfg = 0,  ctermbg = 3 })
-set(0, "ErrorMsg",     { fg = c.red,     bold = true,    ctermfg = 1,  bold = true })
-
+set(0, "Normal",       { fg = c.fg,     bg = normal_bg, ctermfg = 7,  ctermbg = 0 })
+set(0, "NormalFloat",  { fg = c.fg,     bg = normal_bg, ctermfg = 7,  ctermbg = 0 })
+set(0, "LineNr",       { fg = c.gray,   bg = normal_bg, ctermfg = 8,  ctermbg = 0 })
+set(0, "CursorLine",   { bg = "#111111",                ctermbg = 0 })
+set(0, "CursorLineNr", { fg = c.yellow, bg = normal_bg, ctermfg = 3,  ctermbg = 0, bold = true })
+set(0, "Visual",       { bg = c.black,                  ctermfg = 15, ctermbg = 8 })
+set(0, "StatusLine",   { fg = c.white,  bg = c.bg,      ctermfg = 15, ctermbg = 0 })
+set(0, "StatusLineNC", { fg = c.white,  bg = c.bg,      ctermfg = 15, ctermbg = 0 })
+set(0, "Search",       { fg = c.bg,     bg = c.yellow,  ctermfg = 0,  ctermbg = 3 })
+set(0, "ErrorMsg",     { fg = c.red,                    ctermfg = 1,  bold = true })
 -- Syntax
 set(0, "Comment",      { fg = c.gray,    italic = true,  ctermfg = 8 })
 set(0, "Constant",     { fg = c.yellow,                  ctermfg = 3 })
